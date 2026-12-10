@@ -219,11 +219,11 @@
     const n=pendingCount();
     let t;
     if(!authKnown) t='☁ Carregando…';
-    else if(!user) t='☁ Entrar · dados só no aparelho';
-    else if(!navigator.onLine) t=n?`Offline · ${n} para enviar`:'Offline · salvo no aparelho';
+    else if(!user) t='☁ Entrar';
+    else if(!navigator.onLine) t=n?`📴 Offline · ${n} p/ enviar`:'📴 Offline · salvo';
     else if(syncing) t='☁ Sincronizando…';
-    else if(lastError) t='☁ Erro · toque para ver';
-    else if(n) t=`☁ ${n} para enviar`;
+    else if(lastError) t='⚠️ Erro na nuvem';
+    else if(n) t=`☁ ${n} p/ enviar`;
     else t='☁ Sincronizado';
     el.textContent=t; return true;
   }
